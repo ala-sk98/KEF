@@ -1,0 +1,68 @@
+KEF code archive
+Created: 2026-06-19T10:34:48-04:00
+Source path: /Users/aarpandya/dev/KEF
+Branch: main
+HEAD: c822856
+
+Contents:
+- Tracked files from the current working tree, including uncommitted edits.
+- Untracked files that are not ignored by Git.
+
+Excluded:
+- Git metadata, editor metadata, virtualenvs, dependency folders, caches, test/build outputs.
+- Local data/artifacts/downloads/evaluations/source_docs.
+- Local env files and common credential/key/service-account files.
+
+File count: 288
+
+Working tree status at archive time:
+ M .env.example
+ M src/api/routers/artifacts.py
+ M src/api/routers/config.py
+ M src/api/routers/jobs.py
+ M src/api/routers/rag.py
+ M src/qa_evaluation_pipeline/evaluation_orchestrator.py
+ M src/qa_evaluation_pipeline/rag_client.py
+ M src/qa_evaluation_pipeline/results_storage.py
+ M src/qa_evaluation_pipeline/retrieval_metrics.py
+ M src/utils/config.py
+ M tests/integration/test_expected_source_retrieval_evaluation.py
+ M tests/integration/test_rag_playground_api.py
+ M tests/unit/test_api_artifacts.py
+ M tests/unit/test_api_jobs.py
+ M tests/unit/test_api_rag.py
+ M tests/unit/test_evaluation_orchestrator.py
+ M tests/unit/test_rag_client.py
+ M tests/unit/test_results_storage.py
+ M tests/unit/test_retrieval_metrics.py
+ M ui/package-lock.json
+ M ui/package.json
+ M ui/src/api/__tests__/transformers.test.ts
+ M ui/src/api/transformers.ts
+ M ui/src/api/types.ts
+ M ui/src/components/Charts.tsx
+ M ui/src/components/CrossRunTrends.tsx
+ M ui/src/components/DocumentPerformanceTable.tsx
+ M ui/src/components/KPICards.tsx
+ M ui/src/components/RetrievalMetrics.tsx
+ M ui/src/components/__tests__/CrossRunTrends.test.tsx
+ M ui/src/components/__tests__/DocumentPerformanceTable.test.tsx
+ M ui/src/components/__tests__/KPICards.test.tsx
+ M ui/src/components/__tests__/RetrievalMetrics.test.tsx
+ M ui/src/components/__tests__/Tabs.test.tsx
+ M ui/src/components/jobs/CreateJobModal.tsx
+ M ui/src/components/jobs/__tests__/CreateJobModal.test.tsx
+ M ui/src/pages/EvaluationDetailPage.tsx
+ M ui/src/test/mocks/handlers.ts
+ M ui/src/types/evaluation.ts
+ M ui/src/utils/__tests__/csvExport.test.ts
+ M ui/src/utils/__tests__/retrievalMetricsVisibility.test.ts
+?? src/qa_evaluation_pipeline/document_metrics.py
+?? src/qa_evaluation_pipeline/source_diagnostics.py
+?? src/qa_evaluation_pipeline/source_matching.py
+?? tests/unit/test_source_diagnostics.py
+?? tests/unit/test_source_matching.py
+?? ui/src/components/__tests__/Charts.test.tsx
+?? ui/src/utils/__tests__/overviewRetrievalMetric.test.ts
+?? ui/src/utils/overviewRetrievalMetric.ts
+?? ui/src/utils/retrievalMetricLabels.ts

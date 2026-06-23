@@ -1,0 +1,68 @@
+repos:
+  - repo: local
+    hooks:
+      - id: trailing-whitespace
+        name: trim trailing whitespace
+        entry: sed -i '' 's/[[:space:]]*$//'
+        language: system
+        files: ^src/
+        types: [text]
+      - id: end-of-file-fixer
+        name: fix end of files
+        entry: bash -c 'rc=0; for f in "$@"; do if [ -s "$f" ] && [ -n "$(tail -c1 "$f")" ]; then echo >> "$f"; rc=1; fi; done; exit $rc' --
+        language: system
+        files: ^src/
+        types: [text]
+      - id: check-yaml
+        name: check yaml
+        entry: uv run python -c "import yaml, sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]"
+        language: system
+        files: ^src/
+        types: [yaml]
+      - id: check-added-large-files
+        name: check for added large files
+        entry: bash -c 'for f in "$@"; do if [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 500000 ]; then echo "Large file detected ($f)"; exit 1; fi; done' --
+        language: system
+        exclude: (uv\.lock)$
+      - id: nbstripout
+        name: nbstripout
+        entry: uv run --with nbstripout nbstripout
+        language: system
+        files: ^src/
+        types: [jupyter]
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types: [python]
+        exclude: (src/models/.*_pb2\.py|src/prompts/.*)
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        exclude: (src/models/.*_pb2\.py|src/prompts/.*)
+      - id: mypy
+        name: mypy
+        entry: uv run mypy src --config-file mypy.ini
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: uv-lock
+        name: uv-lock
+        entry: uv lock --locked
+        language: system
+        files: (pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+      - id: interrogate
+        name: interrogate
+        entry: uv run interrogate -v --verbose --fail-under=90 --ignore-init-module --ignore-init-method --ignore-module --exclude=src/prompts src
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: uv run pytest --cov=src --cov-fail-under=25 tests/unit
+        language: system
+        types: [python]
+        pass_filenames: false

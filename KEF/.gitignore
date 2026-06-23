@@ -1,0 +1,78 @@
+# Credentials and secrets
+SA_Creds*
+.env
+.env.local
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.so
+.Python
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+qa_generation.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Data and downloads
+downloads/
+downloads/*
+generated_qa/
+data/*
+evaluations/
+*.zip
+*.html
+!ui/index.html
+*.pdf
+SA_Creds*
+service-account*
+!pyproject.json
+qa_evaluation_pipeline/*.json
+source_docs/*
+
+# Node / UI
+node_modules/
+ui/.vite/
+ui-claude-design/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+docs/adk-docs/
+data/generated_qa/*.json
+source_docs/

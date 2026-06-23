@@ -1,0 +1,42 @@
+name: multi_document_generator
+version: "1.0.0"
+description: Generate verified multi-document Air Canada RAG evaluation rows.
+
+prompt: |
+  Generate {{questions_per_group}} Air Canada RAG evaluation questions from the grouped source documents below.
+
+  Requirements:
+  - Every question must require at least two listed source documents.
+  - Do not mention files, documents, source IDs, JSON, APIs, embeddings, or retrieval.
+  - Answers must be concise and grounded only in the listed source text.
+  - Include exact evidence spans copied from the source text.
+  - Reject anything answerable from one source only.
+  - Set single_source_answerable to false after checking that no single listed source can answer the question alone.
+
+  Return only valid JSON with this shape:
+  {
+    "items": [
+      {
+        "question": "customer or agent-assist question",
+        "answer": "grounded answer",
+        "required_sources": ["source_url_or_id_1", "source_url_or_id_2"],
+        "evidence": [
+          {"source_url": "source_url_or_id_1", "span": "exact source span"},
+          {"source_url": "source_url_or_id_2", "span": "exact source span"}
+        ],
+        "single_source_answerable": false,
+        "difficulty": "multi_doc",
+        "why_each_source_is_necessary": {
+          "source_url_or_id_1": "why this source is needed",
+          "source_url_or_id_2": "why this source is needed"
+        }
+      }
+    ]
+  }
+
+  Source documents:
+  {{document_group}}
+
+variables:
+  questions_per_group: 3
+  document_group: ""

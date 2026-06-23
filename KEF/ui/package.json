@@ -1,0 +1,55 @@
+{
+  "name": "magic-patterns-vite-template",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx vite",
+    "build": "npx vite build",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "preview": "npx vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "dompurify": "^3.4.2",
+    "lucide-react": "0.522.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-json-view-lite": "^2.5.0",
+    "react-router-dom": "^7.13.1",
+    "recharts": "^2.12.7"
+  },
+  "overrides": {
+    "yaml": "2.8.3",
+    "flatted": "3.4.2",
+    "brace-expansion": "5.0.5",
+    "undici": "7.24.7",
+    "postcss": "8.4.31"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^20.11.18",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^5.54.0",
+    "@typescript-eslint/parser": "^5.54.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "autoprefixer": "latest",
+    "eslint": "^8.50.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.1",
+    "jsdom": "^28.1.0",
+    "msw": "^2.12.10",
+    "postcss": "8.4.31",
+    "tailwindcss": "3.4.17",
+    "typescript": "npm:@typescript/typescript6@^6.0.1",
+    "typescript-7": "npm:typescript@^7.0.1-rc",
+    "vite": "^8.0.3",
+    "vitest": "^4.1.2"
+  }
+}

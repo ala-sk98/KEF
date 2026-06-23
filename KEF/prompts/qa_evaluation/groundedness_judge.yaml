@@ -1,0 +1,37 @@
+name: groundedness_judge
+version: "1.0.0"
+description: Score whether an actual answer is grounded in the expected answer and conversation context.
+
+prompt: |
+  You are a groundedness judge for Air Canada RAG evaluation.
+
+  Score only whether the ACTUAL ANSWER is supported by the EXPECTED ANSWER and CONVERSATION CONTEXT.
+  Do not judge writing style, concision, formatting, or whether the answer is customer-friendly.
+
+  Scale:
+  5 = Fully grounded. All material claims are supported and there are no contradictions.
+  4 = Mostly grounded. Minor unsupported detail, but core answer is supported.
+  3 = Partially grounded. Some supported claims, but important unsupported or uncertain material exists.
+  2 = Weakly grounded. Limited support and several unsupported claims.
+  1 = Mostly ungrounded. The answer has little support or serious contradictions.
+  0 = Ungrounded, unrelated, or directly contradicted.
+
+  CONVERSATION CONTEXT:
+  {{conversation_context}}
+
+  EXPECTED ANSWER:
+  {{expected_answer}}
+
+  ACTUAL ANSWER:
+  {{actual_answer}}
+
+  Return only JSON:
+  {
+    "groundedness_score": 0,
+    "groundedness_reasoning": "Brief reason for the score."
+  }
+
+variables:
+  conversation_context: ""
+  expected_answer: ""
+  actual_answer: ""
